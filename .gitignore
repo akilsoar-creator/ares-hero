@@ -1,0 +1,14 @@
+node_modules/
+dist/
+release/
+*.exe
+*.log
+.DS_Store
+Thumbs.db
+
+# Commercial audio assets are bundled in the GitHub Release executable
+public/songs/*.mp3
+public/songs/*.ogg
+public/songs/*.wav
+public/songs/*.jpg
+public/songs/*.png

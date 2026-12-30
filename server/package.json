@@ -1,0 +1,12 @@
+{
+  "name": "ares-hero-online-server",
+  "version": "1.0.0",
+  "description": "Lightweight WebSocket 1v1 matchmaking & score relay server for Ares Hero",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

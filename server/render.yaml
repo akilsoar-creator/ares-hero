@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: ares-hero-online
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: ""
+    startCommand: node server.js
+    healthCheckPath: /
