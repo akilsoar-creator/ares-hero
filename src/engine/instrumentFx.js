@@ -10,6 +10,10 @@ export function getInstrumentFx(inst) {
   if (pat === 'angel' || pat === 'seraph' || pat === 'angel_bass') {
     return { kind: 'angel', c1: '#ffffff', c2: pat === 'angel_bass' ? '#8ceeff' : '#ffd23f', tier: 3 };
   }
+  // Ever signature prismatic purple & cyan lightning + prism shards!
+  if (pat === 'ever_god' || pat === 'ever_bass') {
+    return { kind: 'ever', c1: '#ffffff', c2: pat === 'ever_bass' ? '#3de8ff' : '#c85cff', c3: pat === 'ever_bass' ? '#c85cff' : '#3de8ff', tier: 3 };
+  }
   // Dual light + dark / Fallen angel lightning
   if (pat === 'ares_god' || pat === 'ares_bass' || pat === 'fallen' || pat === 'fallen_bass') {
     return { kind: 'eclipse', c1: pat.startsWith('ares') ? '#ffd23f' : '#ffffff', c2: '#ff245b', tier: 3 };
@@ -93,7 +97,55 @@ export function drawInstrumentStageFx(g, inst, ms, beat, hype = 0.5) {
   g.save();
   g.globalCompositeOperation = 'lighter';
 
-  if (fx.kind === 'angel' || fx.kind === 'eclipse') {
+  if (fx.kind === 'ever') {
+    // Ever signature electric purple + cyan prismatic lightning + orbiting prism diamonds + sub-wave!
+    const gr = g.createRadialGradient(-10, 0, 4, -10, 0, 46);
+    gr.addColorStop(0, '#ffffff55');
+    gr.addColorStop(0.5, '#c85cff38');
+    gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr;
+    g.beginPath();
+    g.arc(-10, 0, 46, 0, Math.PI * 2);
+    g.fill();
+
+    // Expanding violet-cyan shockwave ring on the beat
+    const ring = (ms / 720) % 1;
+    g.globalAlpha = (1 - ring) * (0.45 + beat * 0.45);
+    g.strokeStyle = fx.c2;
+    g.lineWidth = 2.2;
+    g.beginPath();
+    g.ellipse(-10, 0, 12 + ring * 32, 8 + ring * 20, 0, 0, Math.PI * 2);
+    g.stroke();
+
+    // Intertwined purple & cyan lightning bolts!
+    g.globalAlpha = 0.95;
+    g.lineJoin = 'round';
+    for (let b = 0; b < 2; b++) {
+      const outer = b === 0 ? '#c85cff' : '#3de8ff';
+      const yA = (b === 0 ? -15 : 15) + Math.sin(tick * 2.3 + b) * 5;
+      const yB = (b === 0 ? -5 : 5) + Math.cos(tick * 3.1 + b) * 6;
+      drawJaggedArc(g, -34, yA, 58, yB, 6, 5.8 * pulse, outer, 3.4, tick + b * 13);
+      drawJaggedArc(g, -34, yA, 58, yB, 6, 5.8 * pulse, '#ffffff', 1.3, tick + b * 13);
+    }
+
+    // Floating prismatic diamonds
+    for (let i = 0; i < 6; i++) {
+      const ph = (ms / 1150 + i * 0.19) % 1;
+      const px = -28 + i * 16 + Math.sin(ms / 240 + i) * 5;
+      const py = -10 - ph * 26;
+      const r = 3.2 * Math.sin(ph * Math.PI);
+      if (r < 0.3) continue;
+      g.globalAlpha = 0.9;
+      g.fillStyle = i % 2 ? '#3de8ff' : '#e09eff';
+      g.beginPath();
+      g.moveTo(px, py - r);
+      g.lineTo(px + r * 0.7, py);
+      g.lineTo(px, py + r);
+      g.lineTo(px - r * 0.7, py);
+      g.closePath();
+      g.fill();
+    }
+  } else if (fx.kind === 'angel' || fx.kind === 'eclipse') {
     // Crisp white celestial lightning arcs + floating glowing feathers!
     const gr = g.createRadialGradient(-8, 0, 4, -8, 0, 42);
     gr.addColorStop(0, fx.c1 + '55');
@@ -258,19 +310,30 @@ export function drawHighwayInstrumentFx(g, G, inst, ms, beat, pw, sb) {
   g.save();
   g.globalCompositeOperation = 'lighter';
 
-  if (fx.kind === 'angel' || fx.kind === 'eclipse' || fx.kind === 'electric') {
+  if (fx.kind === 'ever' || fx.kind === 'angel' || fx.kind === 'eclipse' || fx.kind === 'electric') {
     // Small crisp crackling lightning hugging the left & right rails!
     g.lineJoin = 'round';
     for (const side of [-1, 1]) {
       const col =
-        fx.kind === 'eclipse'
+        fx.kind === 'ever'
+          ? '#ffffff'
+          : fx.kind === 'eclipse'
+            ? side < 0
+              ? fx.c1
+              : fx.c2
+            : fx.kind === 'angel'
+              ? '#ffffff'
+              : fx.c2;
+      const colGlow =
+        fx.kind === 'ever'
           ? side < 0
-            ? fx.c1
-            : fx.c2
-          : fx.kind === 'angel'
-            ? '#ffffff'
+            ? '#c85cff'
+            : '#3de8ff'
+          : fx.kind === 'eclipse'
+            ? side < 0
+              ? '#ffd23f'
+              : '#ff245b'
             : fx.c2;
-      const colGlow = fx.kind === 'eclipse' ? (side < 0 ? '#ffd23f' : '#ff245b') : fx.c2;
       const f0 = 0.15 + ((tick * 0.13 + (side > 0 ? 0.45 : 0)) % 0.45);
       const f1 = Math.min(0.98, f0 + 0.34);
       const s0 = 0.3125 + (sb - 0.3125) * f0;
@@ -285,7 +348,55 @@ export function drawHighwayInstrumentFx(g, G, inst, ms, beat, pw, sb) {
       drawJaggedArc(g, x0, y0, x1, y1, 6, 7 * s1, col, 1.6, tick + side * 5);
     }
     // Floating small white feathers drifting gently outside the rails on Angel guitars!
-    if (fx.kind === 'angel' || fx.kind === 'eclipse') {
+    if (fx.kind === 'ever') {
+    // Ever signature electric purple + cyan prismatic lightning + orbiting prism diamonds + sub-wave!
+    const gr = g.createRadialGradient(-10, 0, 4, -10, 0, 46);
+    gr.addColorStop(0, '#ffffff55');
+    gr.addColorStop(0.5, '#c85cff38');
+    gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr;
+    g.beginPath();
+    g.arc(-10, 0, 46, 0, Math.PI * 2);
+    g.fill();
+
+    // Expanding violet-cyan shockwave ring on the beat
+    const ring = (ms / 720) % 1;
+    g.globalAlpha = (1 - ring) * (0.45 + beat * 0.45);
+    g.strokeStyle = fx.c2;
+    g.lineWidth = 2.2;
+    g.beginPath();
+    g.ellipse(-10, 0, 12 + ring * 32, 8 + ring * 20, 0, 0, Math.PI * 2);
+    g.stroke();
+
+    // Intertwined purple & cyan lightning bolts!
+    g.globalAlpha = 0.95;
+    g.lineJoin = 'round';
+    for (let b = 0; b < 2; b++) {
+      const outer = b === 0 ? '#c85cff' : '#3de8ff';
+      const yA = (b === 0 ? -15 : 15) + Math.sin(tick * 2.3 + b) * 5;
+      const yB = (b === 0 ? -5 : 5) + Math.cos(tick * 3.1 + b) * 6;
+      drawJaggedArc(g, -34, yA, 58, yB, 6, 5.8 * pulse, outer, 3.4, tick + b * 13);
+      drawJaggedArc(g, -34, yA, 58, yB, 6, 5.8 * pulse, '#ffffff', 1.3, tick + b * 13);
+    }
+
+    // Floating prismatic diamonds
+    for (let i = 0; i < 6; i++) {
+      const ph = (ms / 1150 + i * 0.19) % 1;
+      const px = -28 + i * 16 + Math.sin(ms / 240 + i) * 5;
+      const py = -10 - ph * 26;
+      const r = 3.2 * Math.sin(ph * Math.PI);
+      if (r < 0.3) continue;
+      g.globalAlpha = 0.9;
+      g.fillStyle = i % 2 ? '#3de8ff' : '#e09eff';
+      g.beginPath();
+      g.moveTo(px, py - r);
+      g.lineTo(px + r * 0.7, py);
+      g.lineTo(px, py + r);
+      g.lineTo(px - r * 0.7, py);
+      g.closePath();
+      g.fill();
+    }
+  } else if (fx.kind === 'angel' || fx.kind === 'eclipse') {
       for (let i = 0; i < 4; i++) {
         const ph = (ms / 1800 + i * 0.25) % 1;
         const side = i % 2 ? 1 : -1;

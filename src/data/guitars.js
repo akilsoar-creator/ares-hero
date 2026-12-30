@@ -47,4 +47,5 @@ export const GUITARS = [
   { id: 's28', n: 'Subzero Diamante', desc: 'Shredder lapidada em cristal glacial translúcido cortante.', cat: 'Míticas', body: '#8ceeff', trim: '#ffffff', neck: '#bdf4ff', head: '#5ce1ff', sh: 17, pat: 'crystal', fb: '#102c3b', rail: '#8ceeff', req: 0, price: 1500 },
   { id: 's29', n: 'Horizonte de Eventos', desc: 'Estrela prismática cósmica com constelações cintilantes.', cat: 'Míticas', body: '#12082e', trim: '#ff5ce1', neck: '#2d1466', head: '#3de8ff', sh: 16, pat: 'nebula', fb: '#140933', rail: '#ff5ce1', req: 0, price: 1750 },
   { id: 's30', n: 'Ares Apocalipse', desc: 'Uma asa de serafim dourada + uma asa demoníaca carmesim. A obra-prima.', cat: 'Míticas', body: '#1c0c2b', trim: '#ffd23f', neck: '#d9b45a', head: '#ffd23f', sh: 9, pat: 'ares_god', fb: '#241038', rail: '#ffd23f', req: 0, price: 2500 },
+  { id: 's31', n: 'Ever Infinita', desc: 'Lâmina Fênix exclusiva em éter violeta e ciano prismático com cristal flutuante.', cat: 'Míticas', body: '#170a30', trim: '#c85cff', neck: '#3c1b70', head: '#3de8ff', sh: 18, pat: 'ever_god', fb: '#1b0b38', rail: '#c85cff', req: 0, price: 2300 },
 ];

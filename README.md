@@ -2,7 +2,7 @@
 
 # 🎸 ARES HERO
 
-**Jogo rítmico estilo Guitar Hero desenvolvido em React, Canvas 2D, Web Audio API, Electron e Cloudflare Workers — com Modo Carreira, Loja de 50 Instrumentos com efeitos ao vivo e Modo Online 1v1 em tempo real.**
+**Jogo rítmico estilo Guitar Hero desenvolvido em React, Canvas 2D, Web Audio API, Electron e Cloudflare Workers — com Modo Carreira, Loja de 52 Instrumentos com efeitos ao vivo e Modo Online 1v1 em tempo real.**
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white)
@@ -50,7 +50,7 @@ Também criei um empacotador portátil com **launcher nativo em C#** que faz cac
 - Todos os mapas têm animações vivas (vento, folhas, vaga-lumes, ondas, brasas, relâmpagos, fumaça, luzes no ritmo da música) e **cena final animada** (comemoração com confetes de 3 a 5★ ou plateia vaiando e jogando tomates em 1–2★ / queda do palco).
 
 ### 🎸 Loja de Instrumentos & Efeitos Especiais
-- **30 guitarras elétricas** e **20 baixos** desenhados em vetor (`Canvas 2D`), incluindo modelos icônicos, temáticos, asas de anjo e míticos.
+- **31 guitarras elétricas** e **21 baixos** desenhados em vetor (`Canvas 2D`), incluindo modelos icônicos, temáticos, asas de anjo e edições míticas exclusivas (*Ares Apocalipse*, *Ares Subgrave Supremo*, *Ever Infinita* e *Ever Soberano*).
 - **Efeitos especiais ao vivo** no palco e nos trilhos da pista: raios celestiais brancos e penas nas guitarras de anjo, raios duplos em *Ares Apocalipse*, cristais de gelo, chamas, plasma tóxico, estrelas cósmicas e ondas de sub-grave em todos os baixos.
 - Os baixos podem ser equipados tanto no **baixista da banda** quanto para você tocar na pista.
 

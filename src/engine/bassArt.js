@@ -173,6 +173,20 @@ function buildBassBody(g, bsh) {
       g.lineTo(9, 3.5);
       g.closePath();
       break;
+    case 12: // Ever Soberano — Unique Sovereign Twin-Crescent Lunar Blade Bass!
+      g.moveTo(10, -3.5);
+      g.lineTo(19, -15);
+      g.quadraticCurveTo(3, -10, -8, -25);
+      g.quadraticCurveTo(-22, -16, -41, -18);
+      g.lineTo(-28, -5);
+      g.lineTo(-37, 0);
+      g.lineTo(-28, 5);
+      g.lineTo(-41, 18);
+      g.quadraticCurveTo(-22, 16, -8, 25);
+      g.quadraticCurveTo(3, 10, 19, 15);
+      g.lineTo(10, 3.5);
+      g.closePath();
+      break;
     default:
       g.ellipse(-12, 0, 20, 14, 0, 0, Math.PI * 2);
   }
@@ -190,7 +204,7 @@ function drawBassNeck(g, bs) {
   const hx = 4 + len;
   g.fillStyle = bs.head;
   const isFourInLine = [0, 3].includes(bs.bsh);
-  const isPointy = [5, 8, 9, 10, 11].includes(bs.bsh);
+  const isPointy = [5, 8, 9, 10, 11, 12].includes(bs.bsh);
 
   if (bs.bsh === 7) {
     // Winged Angel Bass headstock
@@ -520,6 +534,32 @@ function drawBassPattern(g, bs, ms) {
       const tw = 0.8 + 0.6 * Math.sin(ms / 180 + i * 2);
       g.fillRect(sx, sy, tw, tw);
     }
+  } else if (pat === 'ever_bass') {
+    // Ever Soberano: royal obsidian-violet plasma + glowing cyan lunar blade veins!
+    const gr = g.createLinearGradient(-40, -24, 18, 24);
+    gr.addColorStop(0, '#c85cff');
+    gr.addColorStop(0.4, '#240b4d');
+    gr.addColorStop(0.75, '#0e0524');
+    gr.addColorStop(1, '#3de8ff');
+    g.fillStyle = gr;
+    g.fillRect(-44, -28, 68, 56);
+    g.strokeStyle = 'rgba(61,232,255,.85)';
+    g.lineWidth = 1.6;
+    g.beginPath();
+    g.moveTo(-37, -15);
+    g.quadraticCurveTo(-15, -6, 13, -11);
+    g.moveTo(-37, 15);
+    g.quadraticCurveTo(-15, 6, 13, 11);
+    g.stroke();
+    // Prismatic core diamond in body center
+    g.fillStyle = '#ffffff';
+    g.beginPath();
+    g.moveTo(-19, -5);
+    g.lineTo(-14, 0);
+    g.lineTo(-19, 5);
+    g.lineTo(-24, 0);
+    g.closePath();
+    g.fill();
   }
 
   g.restore();
@@ -574,7 +614,12 @@ function drawBassHardware(g, bs) {
   g.fill();
 
   // 4 THICK wound steel bass strings!
-  const stringCol = bs.pat === 'ares_bass' ? 'rgba(255,220,90,.85)' : 'rgba(235,245,255,.68)';
+  const stringCol =
+    bs.pat === 'ares_bass'
+      ? 'rgba(255,220,90,.85)'
+      : bs.pat === 'ever_bass'
+        ? 'rgba(130,242,255,.88)'
+        : 'rgba(235,245,255,.68)';
   g.strokeStyle = stringCol;
   const widths = [1.05, 0.9, 0.75, 0.65];
   [-2.2, -0.75, 0.75, 2.2].forEach((sy, idx) => {
@@ -599,6 +644,26 @@ export function drawBassArt(g, bs, ms = 0) {
     g.shadowBlur = 8;
     g.beginPath();
     g.ellipse(84, -12 + Math.sin(ms / 240) * 1.2, 6, 2.4, 0, 0, Math.PI * 2);
+    g.stroke();
+    g.restore();
+  }
+
+  // Floating Prismatic Diamond Crystal on Ever Soberano bass headstock!
+  if (bs.pat === 'ever_bass') {
+    g.save();
+    const cy = -13 + Math.sin(ms / 220) * 1.6;
+    g.fillStyle = '#c85cff';
+    g.strokeStyle = '#3de8ff';
+    g.lineWidth = 1.4;
+    g.shadowColor = '#3de8ff';
+    g.shadowBlur = 10;
+    g.beginPath();
+    g.moveTo(85, cy - 6);
+    g.lineTo(89.5, cy);
+    g.lineTo(85, cy + 6);
+    g.lineTo(80.5, cy);
+    g.closePath();
+    g.fill();
     g.stroke();
     g.restore();
   }

@@ -258,6 +258,22 @@ function buildBodyPath(g, sh) {
       g.lineTo(9, 3.5);
       g.closePath();
       break;
+    case 18: // Ever Infinita — Unique Phoenix-Infinity Double-Blade Guitar!
+      g.moveTo(10, -3.5);
+      g.lineTo(18, -14.5);
+      g.quadraticCurveTo(6, -11, -3, -24);
+      g.lineTo(-14, -14);
+      g.lineTo(-38, -23);
+      g.lineTo(-27, -7.5);
+      g.lineTo(-36, 0);
+      g.lineTo(-27, 7.5);
+      g.lineTo(-38, 23);
+      g.lineTo(-14, 14);
+      g.lineTo(-3, 24);
+      g.quadraticCurveTo(6, 11, 18, 14.5);
+      g.lineTo(10, 3.5);
+      g.closePath();
+      break;
     default:
       g.ellipse(-10, 0, 18, 14, 0, 0, Math.PI * 2);
   }
@@ -275,7 +291,7 @@ function drawNeck(g, gt, yOff = 0, len = 64) {
   // Electric headstock silhouette + metallic tuning pegs (tarraxas!)
   const hx = 4 + len;
   g.fillStyle = gt.head;
-  const isPointy = [2, 3, 6, 7, 10, 11, 13, 14, 15, 16, 17].includes(gt.sh);
+  const isPointy = [2, 3, 6, 7, 10, 11, 13, 14, 15, 16, 17, 18].includes(gt.sh);
   const isFender = [0, 4, 8].includes(gt.sh);
 
   if (gt.sh === 9) {
@@ -633,6 +649,33 @@ function drawPattern(g, gt, ms) {
     gr.addColorStop(1, '#ff8800');
     g.fillStyle = gr;
     g.fillRect(-40, -26, 62, 52);
+  } else if (pat === 'ever_god') {
+    // Ever Infinita: deep violet-to-cyan prismatic plasma + glowing ∞ infinity rune core!
+    const gr = g.createLinearGradient(-38, -24, 18, 24);
+    gr.addColorStop(0, '#3de8ff');
+    gr.addColorStop(0.35, '#7e22ff');
+    gr.addColorStop(0.7, '#1a0638');
+    gr.addColorStop(1, '#ff4fd8');
+    g.fillStyle = gr;
+    g.fillRect(-42, -28, 66, 56);
+    // Glowing prismatic infinity energy veins along the blades
+    g.strokeStyle = 'rgba(255,255,255,.82)';
+    g.lineWidth = 1.5;
+    g.beginPath();
+    g.moveTo(-34, -19);
+    g.lineTo(-10, -4);
+    g.lineTo(12, -10);
+    g.moveTo(-34, 19);
+    g.lineTo(-10, 4);
+    g.lineTo(12, 10);
+    g.stroke();
+    // Glowing ∞ emblem at the heart of the guitar
+    g.strokeStyle = '#3de8ff';
+    g.lineWidth = 1.7;
+    g.beginPath();
+    g.ellipse(-22, 0, 5.2, 3.2, 0, 0, Math.PI * 2);
+    g.ellipse(-12, 0, 5.2, 3.2, 0, 0, Math.PI * 2);
+    g.stroke();
   }
 
   g.restore();
@@ -717,6 +760,26 @@ export function drawGuitarArt(g, gt, ms = 0) {
     g.shadowBlur = 8;
     g.beginPath();
     g.ellipse(76, -11 + Math.sin(ms / 240) * 1.2, 6, 2.4, 0, 0, Math.PI * 2);
+    g.stroke();
+    g.restore();
+  }
+
+  // Floating Prismatic Diamond Crystal on Ever Infinita headstock!
+  if (gt.pat === 'ever_god') {
+    g.save();
+    const cy = -12 + Math.sin(ms / 220) * 1.6;
+    g.fillStyle = '#3de8ff';
+    g.strokeStyle = '#ffffff';
+    g.lineWidth = 1.2;
+    g.shadowColor = '#c85cff';
+    g.shadowBlur = 10;
+    g.beginPath();
+    g.moveTo(77, cy - 5.5);
+    g.lineTo(81, cy);
+    g.lineTo(77, cy + 5.5);
+    g.lineTo(73, cy);
+    g.closePath();
+    g.fill();
     g.stroke();
     g.restore();
   }
