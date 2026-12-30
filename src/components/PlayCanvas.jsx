@@ -287,7 +287,13 @@ export default function PlayCanvas() {
     <>
       <canvas ref={canvasRef} className="stage-canvas" />
       {paused && (
-        <div className="pause-overlay">
+        <div
+          className="pause-overlay"
+          onMouseOver={(e) => {
+            const btn = e.target.closest?.('button:not(:disabled)');
+            if (btn && btn !== document.activeElement) btn.focus({ preventScroll: true });
+          }}
+        >
           <h2>{mode === 'online' ? 'DUELO ONLINE 1v1' : 'PAUSADO'}</h2>
           <button
             className="menu-btn"

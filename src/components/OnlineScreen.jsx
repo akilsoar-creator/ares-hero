@@ -21,6 +21,7 @@ export default function OnlineScreen() {
   } = useGame();
 
   const [joinCode, setJoinCode] = useState('');
+  const [lanAddress, setLanAddress] = useState('');
   const [plFilter, setPlFilter] = useState('Todas');
   const [copied, setCopied] = useState('');
   const [localSrv, setLocalSrv] = useState({ running: false, localUrl: '', lanUrls: [], error: '' });
@@ -251,88 +252,73 @@ export default function OnlineScreen() {
       {error && <div className="online-err">{error}</div>}
       {onlineLoadingMsg && <div className="online-info">{onlineLoadingMsg}</div>}
 
-      {/* VIEW 2: NOT CONNECTED -> CONNECT TO CLOUD OR HOST ON PC */}
+      {/* VIEW 2: NOT CONNECTED -> ONLINE OR LOCAL NETWORK */}
       {!isConnected && (
         <div className="online-grid-2">
           <div className="online-card">
-            <h3>1. Conectar a um Servidor (Nuvem ou Amigo)</h3>
+            <h3>Jogar Online</h3>
             <p className="desc" style={{ marginTop: 4 }}>
-              Cole a URL do servidor WebSocket na nuvem (<code>wss://...</code>) ou o endereço do PC de um amigo (
-              <code>ws://IP:8787</code>).
+              Conecte-se para criar uma sala ou entrar com o código de um amigo de qualquer lugar.
             </p>
-            <label className="online-field" style={{ marginTop: 10 }}>
-              <span>Servidor personalizado (opcional)</span>
-              <input
-                type="text"
-                value={onlineServer === DEFAULT_ONLINE_SERVER ? '' : onlineServer}
-                onChange={(e) => setOnlineServer(e.target.value)}
-                placeholder="Deixe vazio para usar o servidor oficial na nuvem"
-              />
-            </label>
-            <div className="online-btn-row">
+            <div className="online-btn-row" style={{ marginTop: 14 }}>
               <button
                 className="online-act-btn primary"
                 disabled={status === 'connecting'}
                 onClick={() => {
                   setManualDisconnect(false);
-                  const target = onlineServer.trim() || DEFAULT_ONLINE_SERVER;
-                  onlineClient.connect(target);
+                  setOnlineServer(DEFAULT_ONLINE_SERVER);
+                  onlineClient.connect(DEFAULT_ONLINE_SERVER);
                 }}
               >
-                {status === 'connecting'
-                  ? 'Conectando...'
-                  : !onlineServer.trim() || onlineServer === DEFAULT_ONLINE_SERVER
-                    ? 'Conectar ao Servidor Oficial'
-                    : 'Conectar ao Servidor'}
+                {status === 'connecting' ? 'Conectando...' : 'Conectar Online'}
               </button>
-              {onlineServer && onlineServer !== DEFAULT_ONLINE_SERVER && (
-                <button
-                  className="online-mini-btn"
-                  onClick={() => {
-                    setManualDisconnect(false);
-                    setOnlineServer(DEFAULT_ONLINE_SERVER);
-                    onlineClient.connect(DEFAULT_ONLINE_SERVER);
-                  }}
-                >
-                  Usar servidor oficial
-                </button>
-              )}
             </div>
           </div>
 
           <div className="online-card">
-            <h3>2. Hospedar Servidor no Seu PC (1 clique)</h3>
+            <h3>Jogar na rede local</h3>
             <p className="desc" style={{ marginTop: 4 }}>
-              Liga um servidor WebSocket leve direto no seu Ares Hero — funciona na mesma rede Wi-Fi, via Radmin VPN /
-              ZeroTier, ou para testar abrindo duas janelas!
+              Para jogar com alguém no mesmo Wi-Fi sem usar internet.
             </p>
-            {hasElectronHost ? (
-              <>
-                <div className="online-btn-row" style={{ marginTop: 12 }}>
-                  <button
-                    className="online-act-btn cyan"
-                    disabled={hostingBusy}
-                    onClick={handleStartLocalServer}
-                  >
-                    {hostingBusy
-                      ? 'Ligando servidor...'
-                      : localSrv.running
-                        ? 'Reconectar ao Servidor deste PC'
-                        : 'Ligar Servidor neste PC e Entrar'}
+            {hasElectronHost && (
+              <div className="online-btn-row" style={{ marginTop: 12 }}>
+                <button
+                  className="online-act-btn cyan"
+                  disabled={hostingBusy}
+                  onClick={handleStartLocalServer}
+                >
+                  {hostingBusy
+                    ? 'Abrindo partida local...'
+                    : localSrv.running
+                      ? 'Voltar para partida local'
+                      : 'Criar partida na rede local'}
+                </button>
+                {localSrv.running && (
+                  <button className="online-mini-btn" onClick={handleStopLocalServer}>
+                    Desligar
                   </button>
-                  {localSrv.running && (
-                    <button className="online-mini-btn" onClick={handleStopLocalServer}>
-                      Desligar
-                    </button>
-                  )}
-                </div>
-                {localSrv.error && <p className="desc accent">{localSrv.error}</p>}
-              </>
-            ) : (
-              <p className="desc">
-                No navegador, rode <code>node server/server.js</code> e conecte em <code>ws://127.0.0.1:8787</code>.
-              </p>
+                )}
+              </div>
             )}
+            <div className="online-join-row" style={{ marginTop: 12 }}>
+              <input
+                type="text"
+                value={lanAddress}
+                onChange={(e) => setLanAddress(e.target.value)}
+                placeholder="Endereço do amigo na rede local"
+              />
+              <button
+                className="online-mini-btn"
+                disabled={status === 'connecting' || !lanAddress.trim()}
+                onClick={() => {
+                  setManualDisconnect(false);
+                  onlineClient.connect(lanAddress);
+                }}
+              >
+                Entrar
+              </button>
+            </div>
+            {localSrv.error && <p className="desc accent">{localSrv.error}</p>}
           </div>
         </div>
       )}
@@ -342,7 +328,7 @@ export default function OnlineScreen() {
         <div className="online-card" style={{ maxWidth: 820 }}>
           <div className="online-conn-head">
             <span className="online-dot" />
-            <span>{localSrv.running ? 'Servidor local conectado' : 'Servidor online conectado'}</span>
+            <span>{localSrv.running ? 'Rede local pronta' : 'Online pronto'}</span>
             <button
               className="online-mini-btn"
               onClick={() => {
@@ -350,13 +336,13 @@ export default function OnlineScreen() {
                 onlineClient.disconnect();
               }}
             >
-              Trocar servidor
+              {localSrv.running ? 'Voltar para Online' : 'Jogar na rede local'}
             </button>
           </div>
 
           {localSrv.running && localSrv.lanUrls?.length > 0 && (
             <div className="online-lan-box">
-              <span>Endereço para seu amigo conectar (mesma rede / Radmin VPN):</span>
+              <span>Passe este endereço para seu amigo entrar na mesma rede Wi-Fi:</span>
               <div className="online-lan-row">
                 <code>{localSrv.lanUrls[0]}</code>
                 <button
@@ -371,7 +357,7 @@ export default function OnlineScreen() {
 
           <div className="online-grid-2" style={{ marginTop: 14 }}>
             <div className="online-subbox">
-              <h4>Criar Nova Sala 1v1</h4>
+              <h4>Criar sala</h4>
               <p className="desc" style={{ marginTop: 4 }}>
                 Gera um código tipo <strong>ARES-4821</strong> para mandar ao seu amigo.
               </p>
@@ -380,14 +366,14 @@ export default function OnlineScreen() {
                 style={{ marginTop: 12 }}
                 onClick={() => onlineClient.createRoom(myProfile, 'm00', 1)}
               >
-                Criar Sala 1v1
+                Criar sala
               </button>
             </div>
 
             <div className="online-subbox">
-              <h4>Entrar com Código</h4>
+              <h4>Entrar</h4>
               <p className="desc" style={{ marginTop: 4 }}>
-                Digite o código da sala (ex.: <strong>ARES-4821</strong> ou apenas <strong>4821</strong>).
+                Digite o código da sala (ex.: <strong>ARES-4821</strong> ou <strong>4821</strong>).
               </p>
               <div className="online-join-row">
                 <input

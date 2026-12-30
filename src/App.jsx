@@ -326,7 +326,16 @@ export default function App() {
   }
 
   return (
-    <div className="menu-shell">
+    <div
+      className="menu-shell"
+      onMouseOver={(e) => {
+        if (document.activeElement?.tagName === 'INPUT' || document.activeElement?.tagName === 'TEXTAREA') return;
+        const btn = e.target.closest?.('button:not(:disabled)');
+        if (btn && btn !== document.activeElement) {
+          btn.focus({ preventScroll: true });
+        }
+      }}
+    >
       <MenuLightningBg intense={screen === 'title' || screen === 'main'} />
       {screen === 'title' && <TitleScreen />}
       {screen === 'main' && <MainMenu />}

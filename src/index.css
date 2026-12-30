@@ -51,8 +51,8 @@ body,
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  gap: 8px;
-  padding: 44px 8vw;
+  gap: clamp(3px, 0.85vh, 8px);
+  padding: clamp(16px, 3.2vh, 44px) 8vw;
 }
 
 .title-screen .title-logo {
@@ -80,17 +80,17 @@ body,
 
 .screen h1,
 .screen h2 {
-  font: italic 900 clamp(3rem, 9vw, 6rem) / 1 Impact, "Arial Black", sans-serif;
+  font: italic 900 clamp(2.3rem, min(8.5vw, 8.5vh), 5.8rem) / 1 Impact, "Arial Black", sans-serif;
   color: #ffd23f;
   text-shadow: 5px 5px 0 #c2249a;
   transform: rotate(-3deg);
-  margin-bottom: 26px;
+  margin-bottom: clamp(8px, 2vh, 26px);
   letter-spacing: 0.5px;
 }
 
 .screen h2 {
-  font-size: clamp(2.4rem, 5vw, 3.3rem);
-  margin-bottom: 20px;
+  font-size: clamp(1.95rem, min(5vw, 6.2vh), 3.3rem);
+  margin-bottom: clamp(8px, 1.8vh, 20px);
 }
 
 .screen h3 {
@@ -101,11 +101,11 @@ body,
 }
 
 .menu-btn {
-  font: italic 900 1.95rem Impact, "Arial Black", sans-serif;
+  font: italic 900 clamp(1.22rem, 3vh, 1.95rem) Impact, "Arial Black", sans-serif;
   background: none;
   border: 0;
   color: #cdbbe6;
-  padding: 7px 22px;
+  padding: clamp(4px, 0.78vh, 7px) clamp(16px, 2vw, 22px);
   cursor: pointer;
   text-align: left;
   transition: transform 0.1s ease, background-color 0.1s ease, color 0.1s ease;
@@ -115,7 +115,6 @@ body,
   max-width: 100%;
 }
 
-.menu-btn:hover,
 .menu-btn:focus,
 .menu-btn:focus-visible {
   outline: 0;
@@ -458,7 +457,7 @@ body,
   cursor: pointer;
 }
 
-.tab-btn:hover,
+.tab-btn:focus,
 .tab-btn:focus-visible,
 .tab-btn.active {
   outline: 0;
@@ -489,7 +488,7 @@ body,
   cursor: pointer;
 }
 
-.cat-btn:hover,
+.cat-btn:focus,
 .cat-btn:focus-visible,
 .cat-btn.active {
   outline: 0;
@@ -638,7 +637,7 @@ body,
   transition: transform 0.1s ease, border-color 0.1s ease;
 }
 
-.shop-card:hover,
+.shop-card:focus,
 .shop-card:focus-visible {
   outline: 0;
   border-color: #3de8ff;
@@ -807,7 +806,7 @@ body,
   box-shadow: 4px 4px 0 #34186b;
 }
 
-.online-act-btn:hover:not(:disabled),
+.online-act-btn:focus:not(:disabled),
 .online-act-btn:focus-visible:not(:disabled) {
   outline: 0;
   background: #fff;
@@ -831,14 +830,14 @@ body,
   cursor: pointer;
 }
 
-.online-mini-btn:hover,
+.online-mini-btn:focus,
 .online-mini-btn:focus-visible {
   outline: 0;
   border-color: #3de8ff;
   color: #3de8ff;
 }
 
-.online-mini-btn.danger:hover {
+.online-mini-btn.danger:focus {
   border-color: #ff3d5a;
   color: #ff3d5a;
 }
@@ -1084,7 +1083,7 @@ body,
   cursor: pointer;
 }
 
-.shop-cat:hover,
+.shop-cat:focus,
 .shop-cat:focus-visible,
 .shop-cat.active {
   outline: 0;
@@ -1123,7 +1122,7 @@ body,
   flex-shrink: 0;
 }
 
-.online-song-opt:hover,
+.online-song-opt:focus,
 .online-song-opt:focus-visible {
   outline: 0;
   border-color: #3de8ff;

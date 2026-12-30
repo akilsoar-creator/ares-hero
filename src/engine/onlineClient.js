@@ -55,7 +55,7 @@ class OnlineClient {
   connect(rawUrl) {
     const url = normalizeWsUrl(rawUrl);
     if (!url) {
-      this._patch({ status: 'error', error: 'Informe o endereço do servidor (ex.: wss://... ou ws://127.0.0.1:8787).' });
+      this._patch({ status: 'error', error: 'Informe o endereço do amigo na rede local.' });
       return;
     }
     this.disconnect(true);
@@ -115,7 +115,7 @@ class OnlineClient {
       if (this.ws !== ws) return;
       this._patch({
         status: 'error',
-        error: 'Não foi possível conectar ao servidor WebSocket.',
+        error: 'Não foi possível conectar. Tente novamente em instantes.',
       });
     };
 
